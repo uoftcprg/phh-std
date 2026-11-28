@@ -17,43 +17,55 @@ Starting stacks  ``starting_stacks``     Array of integers, floats, or null
 Actions          ``actions``             Array of strings
 ================ ======================= ==================================
 
-As of now, 11 variants are supported, each of which is written in an abbreviated form, as tabulated in Table below.
+As of now, 17 variants are supported, each of which is written in an abbreviated form, as tabulated in Table below.
 
-========= ==========================================================
-Code      Name
-========= ==========================================================
-``FT``    Fixed-limit Texas hold 'em
-``NT``    No-limit Texas hold 'em
-``NS``    No-limit short-deck hold 'em
-``PO``    Pot-limit Omaha hold 'em
-``FO/8``  Fixed-limit Omaha hold 'em high/low-split eight or better
-``F7S``   Fixed-limit seven card stud
-``F7S/8`` Fixed-limit seven card stud high/low-split eight or better
-``FR``    Fixed-limit razz
-``N2L1D`` No-limit deuce-to-seven lowball single draw
-``F2L3D`` Fixed-limit deuce-to-seven lowball triple draw
-``FB``    Fixed-limit badugi
-========= ==========================================================
+=========== =========================================================================
+Code        Name
+=========== =========================================================================
+``FT``      Fixed-limit Texas hold 'em
+``NT``      No-limit Texas hold 'em
+``NS``      No-limit short-deck hold 'em
+``PO``      Pot-limit Omaha hold 'em
+``FO/8``    Fixed-limit Omaha hold 'em high/low-split eight or better
+``PO/8``    Pot-limit Omaha hold 'em high/low-split eight or better
+``P5O/8``   Pot-limit five card Omaha hold 'em high/low-split eight or better (Big O)
+``NTBP``    No-limit Texas hold 'em bomb pot
+``POBP``    Pot-limit Omaha hold 'em bomb pot
+``POBP/8``  Pot-limit Omaha hold 'em high/low-split eight or better bomb pot
+``P5OBP/8`` Pot-limit Big O hold 'em high/low-split eight or better bomb pot
+``F7S``     Fixed-limit seven card stud
+``F7S/8``   Fixed-limit seven card stud high/low-split eight or better
+``FR``      Fixed-limit razz
+``N2L1D``   No-limit deuce-to-seven lowball single draw
+``F2L3D``   Fixed-limit deuce-to-seven lowball triple draw
+``FB``      Fixed-limit badugi
+=========== =========================================================================
 
-These variants include all 9 played in the `2023 WSOP Event #43: $50,000 PPC -- Day 5 <https://www.pokernews.com/news/2023/06/brian-rast-wins-ppc-for-third-time-43877.htm>`_, in addition to 2 others like short-deck and badugi in which the poker community has shown growing interest. These were chosen as they adequately represent the diverse nature of poker variants and demonstrate the flexibility of the specification laid out in this paper which is powerful enough to accommodate all variants in the `2023 WSOP Tournament Rules <_static/2023-WSOP-Tournament-Rules.pdf>`_. Those not mentioned here can simply be integrated by introducing new variant codes to be associated with, and they will be introduced on a need-by-need basis based on community feedback in the future version of the specification. Please create an issue or a pull request if you have any suggestions.
+These variants include all 9 played in the `2023 WSOP Event #43: $50,000 PPC -- Day 5 <https://www.pokernews.com/news/2023/06/brian-rast-wins-ppc-for-third-time-43877.htm>`_, in addition to 2 others like short-deck and badugi in which the poker community has shown growing interest. These were chosen as they adequately represent the diverse nature of poker variants and demonstrate the flexibility of the specification laid out in this paper which is powerful enough to accommodate all variants in the `2023 WSOP Tournament Rules <_static/2023-WSOP-Tournament-Rules.pdf>`_. Those not mentioned here can simply be integrated by introducing new variant codes to be associated with, and they will be introduced on a need-by-need basis based on community feedback in the future version of the specification. Please create an issue or a pull request if you have any suggestions. Pot-limit Omaha hold 'em high/low-split eight or better and its five card version, Big O, were added later, as they are played in the mixed Omaha events of the WSOP. In Big O, each player is dealt five hole cards and, as in Omaha, must use exactly two of them. The bomb pot variants were added for the same reason. In a bomb pot, every player posts an ante (the "bomb"), there are no blinds, and the flop is dealt without pre-flop betting; double-board bomb pots set the optional ``starting_board_count`` field to ``2``.
 
 The actual composition of the required fields varies, depending on the played variant. The required field statuses for each variant are described below.
 
-========= ===== =================== ======== ========= ======= ======= =============== =======
-Variant   Antes Blinds or Straddles Bring-in Small bet Big bet Min bet Starting stacks Actions
-========= ===== =================== ======== ========= ======= ======= =============== =======
-``FT``    yes   yes                 no       yes       yes     no      yes             yes
-``NT``    yes   yes                 no       no        no      yes     yes             yes
-``NS``    yes   yes                 no       no        no      yes     yes             yes
-``PO``    yes   yes                 no       no        no      yes     yes             yes
-``FO/8``  yes   yes                 no       yes       yes     no      yes             yes
-``F7S``   yes   no                  yes      yes       yes     no      yes             yes
-``F7S/8`` yes   no                  yes      yes       yes     no      yes             yes
-``FR``    yes   no                  yes      yes       yes     no      yes             yes
-``N2L1D`` yes   yes                 no       no        no      yes     yes             yes
-``F2L3D`` yes   yes                 no       yes       yes     no      yes             yes
-``FB``    yes   yes                 no       yes       yes     no      yes             yes
-========= ===== =================== ======== ========= ======= ======= =============== =======
+=========== ===== =================== ======== ========= ======= ======= =============== =======
+Variant     Antes Blinds or Straddles Bring-in Small bet Big bet Min bet Starting stacks Actions
+=========== ===== =================== ======== ========= ======= ======= =============== =======
+``FT``      yes   yes                 no       yes       yes     no      yes             yes
+``NT``      yes   yes                 no       no        no      yes     yes             yes
+``NS``      yes   yes                 no       no        no      yes     yes             yes
+``PO``      yes   yes                 no       no        no      yes     yes             yes
+``FO/8``    yes   yes                 no       yes       yes     no      yes             yes
+``PO/8``    yes   yes                 no       no        no      yes     yes             yes
+``P5O/8``   yes   yes                 no       no        no      yes     yes             yes
+``NTBP``    yes   no                  no       no        no      yes     yes             yes
+``POBP``    yes   no                  no       no        no      yes     yes             yes
+``POBP/8``  yes   no                  no       no        no      yes     yes             yes
+``P5OBP/8`` yes   no                  no       no        no      yes     yes             yes
+``F7S``     yes   no                  yes      yes       yes     no      yes             yes
+``F7S/8``   yes   no                  yes      yes       yes     no      yes             yes
+``FR``      yes   no                  yes      yes       yes     no      yes             yes
+``N2L1D``   yes   yes                 no       no        no      yes     yes             yes
+``F2L3D``   yes   yes                 no       yes       yes     no      yes             yes
+``FB``      yes   yes                 no       yes       yes     no      yes             yes
+=========== ===== =================== ======== ========= ======= ======= =============== =======
 
 Example definitions in PHH format are shown below.
 
@@ -203,6 +215,8 @@ Board Dealing
 ^^^^^^^^^^^^^
 
 In board dealing actions, the dealer deals the community cards to the board at the beginning of each applicable street. The notation of the board dealing action must include a single argument of a valid card notation representing the newly dealt community cards.
+
+In multi-board hands (see the optional ``starting_board_count`` field), each board dealing action deals to one board. On each street, the boards are dealt in order: for example, the flops of a double-board hand are ``d db 6sJhKh`` (the first board) followed by ``d db Ac4dKc`` (the second board).
 
 Hole Dealing
 ^^^^^^^^^^^^

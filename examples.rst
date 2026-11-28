@@ -3,7 +3,7 @@ Motivational Examples
 
 The PHH format aims to be both human-readable and writable while maintaining easy parsability by relevant software systems. In this format, the hands are described through the definitions of various key/values, along with optional comments throughout the file.
 
-The two examples below show two historical poker hands digitalized into the PHH format. The first involves the first televised million-dollar pot between `Tom Dwan and Phil Ivey <https://www.pokernews.com/news/2018/11/poker-moments-phil-ivey-tom-dwan-million-dollar-pot-32706.htm>`_ in the 2009 Full Tilt Million Dollar Cash Game Season 4 Episode 12.
+The examples below show historical poker hands digitalized into the PHH format. The first involves the first televised million-dollar pot between `Tom Dwan and Phil Ivey <https://www.pokernews.com/news/2018/11/poker-moments-phil-ivey-tom-dwan-million-dollar-pot-32706.htm>`_ in the 2009 Full Tilt Million Dollar Cash Game Season 4 Episode 12.
 
 .. code-block:: toml
 
@@ -91,3 +91,31 @@ The second hand (shown below) describes a bad beat from the final table of the `
    month = 6
    year = 2019
    players = ["Bryce Yockey", "Phil Hui", "John Esposito", "Josh Arieh"]
+
+The third hand (shown below) is a double-board bomb pot from the final table of the 2024 WSOP Event #41: $1,500 No-Limit Hold'em/Pot-Limit Omaha Double Board Bomb Pot. Each player puts one big blind in the pot as an ante, the flops are dealt without pre-flop betting, and each street is dealt to two boards.
+
+.. code-block:: toml
+
+   # A double-board bomb pot between Luo and Hachem.
+   variant = "NTBP"
+   starting_board_count = 2
+   antes = [500000, 500000]
+   min_bet = 500000
+   starting_stacks = [21275000, 11525000]
+   actions = [
+     # Hole cards (no pre-flop betting in a bomb pot)
+     "d dh p1 Qh5c",  # Luo
+     "d dh p2 9h3c",  # Hachem
+     # Flop
+     "d db 6sJhKh",  # First board (dealt first)
+     "d db Ac4dKc",  # Second board
+     "p1 cc",  # Luo
+     "p2 cbr 700000",  # Hachem
+     "p1 f",  # Luo
+   ]
+   event = "2024 WSOP Event #41"
+   city = "Las Vegas"
+   region = "Nevada"
+   country = "United States of America"
+   year = 2024
+   players = ["Luo", "Hachem"]

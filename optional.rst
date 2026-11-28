@@ -3,38 +3,43 @@ Optional Fields
 
 The optional fields may be left unspecified by the annotator. The complete list of optional fields and their TOML native types are tabulated below.
 
-============================================================== ========================== ===========================
-Field                                                          Name                       TOML Native Type
-============================================================== ========================== ===========================
-Annotator full name or mononym                                 ``author``                 String
-Event name                                                     ``event``                  String
-Event or organizer URL                                         ``url``                    String
-Venue                                                          ``venue``                  String
-Venue street-level address                                     ``address``                String
-Venue city                                                     ``city``                   String
-Venue region, state, or province                               ``region``                 String
-Venue postal code                                              ``postal_code``            String
-Venue country                                                  ``country``                String
-Timestamp at the start of the hand                             ``time``                   Local time
-`IANA time zone <https://www.iana.org/time-zones>`_            ``time_zone``              String
-Time zone abbreviation                                         ``time_zone_abbreviation`` String
-Event day                                                      ``day``                    Integer
-Event month                                                    ``month``                  Integer
-Event year                                                     ``year``                   Integer
-Hand name or number                                            ``hand``                   String or integer
-Tournament level                                               ``level``                  Integer
-Players' seat numbers                                          ``seats``                  Array of integers
-The number of seats                                            ``seat_count``             Integer
-Table name or number                                           ``table``                  String or integer
-Player full names or mononyms                                  ``players``                Array of strings
-Final stacks                                                   ``finishing_stacks``       Array of integers or floats
-Winnings                                                       ``winnings``               Array of integers or floats
-`ISO 4127 <https://www.iso.org/standard/64758.html>`_ currency ``currency``               String
-Currency symbol                                                ``currency_symbol``        String
-Ante uniformity                                                ``ante_trimming_status``   Boolean
-Allocated time per action                                      ``time_limit``             Integer or float
-Time banks at the beginning of the hand                        ``time_banks``             Array of integers or floats
-============================================================== ========================== ===========================
+============================================================== =========================================== ===========================
+Field                                                          Name                                        TOML Native Type
+============================================================== =========================================== ===========================
+Annotator full name or mononym                                 ``author``                                  String
+Event name                                                     ``event``                                   String
+Event or organizer URL                                         ``url``                                     String
+Venue                                                          ``venue``                                   String
+Venue street-level address                                     ``address``                                 String
+Venue city                                                     ``city``                                    String
+Venue region, state, or province                               ``region``                                  String
+Venue postal code                                              ``postal_code``                             String
+Venue country                                                  ``country``                                 String
+Timestamp at the start of the hand                             ``time``                                    Local time
+`IANA time zone <https://www.iana.org/time-zones>`_            ``time_zone``                               String
+Time zone abbreviation                                         ``time_zone_abbreviation``                  String
+Event day                                                      ``day``                                     Integer
+Event month                                                    ``month``                                   Integer
+Event year                                                     ``year``                                    Integer
+Hand name or number                                            ``hand``                                    String or integer
+Tournament level                                               ``level``                                   Integer
+Players' seat numbers                                          ``seats``                                   Array of integers
+The number of seats                                            ``seat_count``                              Integer
+Table name or number                                           ``table``                                   String or integer
+Player full names or mononyms                                  ``players``                                 Array of strings
+Final stacks                                                   ``finishing_stacks``                        Array of integers or floats
+Winnings                                                       ``winnings``                                Array of integers or floats
+`ISO 4127 <https://www.iso.org/standard/64758.html>`_ currency ``currency``                                String
+Currency symbol                                                ``currency_symbol``                         String
+Ante uniformity                                                ``ante_trimming_status``                    Boolean
+Number of boards                                               ``starting_board_count``                    Integer
+Maximum completions, bets, or raises per round                 ``max_completion_betting_or_raising_count`` Integer or float
+Big bets with an open pair                                     ``open_pair_big_betting_status``            Boolean
+Full calls of blinds or straddles posted all-in                ``full_blind_or_straddle_status``           Boolean
+Uncorrected pot-limit over-bets                                ``pot_limit_overbetting_status``            Boolean
+Allocated time per action                                      ``time_limit``                              Integer or float
+Time banks at the beginning of the hand                        ``time_banks``                              Array of integers or floats
+============================================================== =========================================== ===========================
 
 Author
 ------
@@ -183,6 +188,36 @@ Ante Trimming Status
 ^^^^^^^^^^^^^^^^^^^^
 
 The ``ante_trimming_status`` denotes how to handle the special cases where a player or players are so short-stacked that they cannot even pay the full ante as a Boolean value that defaults to ``false``. If ``true,`` the player can only win depending on how much the player contributed. Otherwise, the player can win all the antes even if they did not pay the full ante. This field was introduced due to the ambiguities in the 2023 WSOP `Live Action <_static/2023-WSOP-Live-Action-Rules.pdf>`_ and `Tournament Rules <_static/2023-WSOP-Tournament-Rules.pdf>`_. Note that, in certain ante configurations such as big blind antes, unequal contribution in the antes is expected, and therefore this value should be kept as ``false`` for non-uniform antes. In the vast majority of real-life poker hands, the players can at least pay the full antes. Therefore, this field is only relevant in extremely rare circumstances.
+
+Starting Board Count
+^^^^^^^^^^^^^^^^^^^^
+
+The ``starting_board_count`` field denotes the number of boards as a positive integer that defaults to ``1``. It is used for multi-board hands such as double-board bomb pots. On each street, there is one board dealing action for each board, in the order the boards are dealt. Each pot is divided evenly between the boards, and each part goes to the best hand or hands on its board.
+
+Betting-Rule Fields
+-------------------
+
+These fields change the betting rules of the variant, for hands played under rules that differ from its usual ones. Like the ``ante_trimming_status``, they were introduced due to the 2023 WSOP `Live Action <_static/2023-WSOP-Live-Action-Rules.pdf>`_ and `Tournament Rules <_static/2023-WSOP-Tournament-Rules.pdf>`_. Each one defaults to the usual rule of the variant.
+
+Maximum Completion, Betting, or Raising Count
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``max_completion_betting_or_raising_count`` field denotes the maximum number of completions, bets, or raises in each betting round, as a non-negative integer or ``inf`` for no maximum. The posted blinds or straddles count as the opening bet of the first betting round, while a bring-in does not. If omitted, the variant's usual maximum applies: ``5`` in fixed-limit variants, which is one bet and four raises as in the WSOP Tournament Rules (Rule 100), and none in pot-limit and no-limit variants. The WSOP allows unlimited raises once a limit tournament is heads-up, so such hands set this field to ``inf``.
+
+Open Pair Big Betting Status
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``open_pair_big_betting_status`` field denotes, as a Boolean value that defaults to ``false``, whether, in fixed-limit, any player may bet or raise by the big bet while a player in the hand shows a pair among their up cards. In seven card stud, this is the option of the upper limit on fourth street with an open pair (the 2023 WSOP Live Action Rule 230). Once a player bets or raises by the big bet, all later raises are by the big bet. The 2023 WSOP Tournament Rules do not have this option.
+
+Full Blind or Straddle Status
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``full_blind_or_straddle_status`` field denotes, as a Boolean value that defaults to ``false``, whether a player who posts a blind or straddle all-in for less than its full amount is still called or raised by its full amount (the 2023 WSOP Live Action Rule 150). If ``false``, the other players call or raise the amount actually posted.
+
+Pot-Limit Overbetting Status
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ``pot_limit_overbetting_status`` field denotes, as a Boolean value that defaults to ``false``, whether the bets and raises in a pot-limit hand may exceed the pot. It is for hands in which an over-bet stood because it was not corrected before significant action followed, as in the 2023 WSOP Tournament Rules for pot limit. It should not be set otherwise.
 
 Time-Control Fields
 -------------------
